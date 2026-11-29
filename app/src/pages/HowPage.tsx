@@ -192,10 +192,10 @@ function TryMatching({ b }: { b?: BookState }) {
   )
 }
 
-/** Keeps the sticky section index under the app header, whose height changes when the nav wraps on phones. */
+/** Keeps the sticky section index under the app header, using the masthead height. */
 function useHeaderOffset(page: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
-    const header = document.querySelector<HTMLElement>('.desk-nav')
+    const header = document.querySelector<HTMLElement>('.labs-masthead')
     const el = page.current
     if (!header || !el || !('ResizeObserver' in window)) return
     const ro = new ResizeObserver(() => el.style.setProperty('--xp-bar', `${Math.round(header.getBoundingClientRect().height)}px`))

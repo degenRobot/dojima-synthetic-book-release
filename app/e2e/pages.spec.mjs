@@ -34,6 +34,8 @@ for (const [size, viewport] of [
         await expect(page.getByRole('main').getByRole('heading', { level: 1, name: title, exact: true })).toBeAttached()
         await expect(page.getByTestId('section-error')).toHaveCount(0)
         await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
+        const headerBackground = colorScheme === 'dark' ? 'rgba(13, 11, 10, 0.84)' : 'rgba(248, 245, 238, 0.86)'
+        await expect(page.getByRole('banner')).toHaveCSS('background-color', headerBackground)
         await page.screenshot({ path: info.outputPath(`${name}.png`), animations: 'disabled', fullPage: true })
       }
       expect(marketReads.length).toBeGreaterThan(0)
