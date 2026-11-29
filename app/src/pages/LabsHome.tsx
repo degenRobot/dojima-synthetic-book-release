@@ -30,7 +30,7 @@ function Figure({ label, value, sub, testid }: { label: string; value: ReactNode
   )
 }
 
-/** Open interest across both books, their volume over the last day, and the RISEx ETH mid. */
+/** Open interest across both books, their volume over the last day (left out when no stats service is configured), and the RISEx ETH mid. */
 function LiveFigures() {
   const ethQ = useBook(ETH_BOOK?.book.address, !!ETH_BOOK)
   const btcQ = useBook(BTC_BOOK?.book.address, !!BTC_BOOK)
@@ -51,12 +51,14 @@ function LiveFigures() {
   return (
     <dl className="lh-figs">
       <Figure label="Open interest" value={ready ? compact(oi) : bookFailed ? '—' : <Skel />} sub={bookFailed ? 'chain read failed, retrying' : 'long + short, both books'} testid="home-oi" />
-      <Figure
-        label="24h volume"
-        value={volume !== undefined ? compact(volume) : absent ? '—' : failed ? '—' : <Skel />}
-        sub={absent ? 'stats service off' : failed ? 'stats service not answering' : behind ? 'both books, stats catching up' : 'both books'}
-        testid="home-volume"
-      />
+      {!absent && (
+        <Figure
+          label="24h volume"
+          value={volume !== undefined ? compact(volume) : failed ? '—' : <Skel />}
+          sub={failed ? 'stats service not answering' : behind ? 'both books, stats catching up' : 'both books'}
+          testid="home-volume"
+        />
+      )}
       <Figure
         label={eth && eth.mid === undefined ? 'RISEx ETH mark' : 'RISEx ETH mid'}
         value={mid !== undefined ? money(mid) : bookFailed ? '—' : <Skel />}

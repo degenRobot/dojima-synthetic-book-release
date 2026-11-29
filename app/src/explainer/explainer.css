@@ -655,6 +655,16 @@
   letter-spacing: -0.005em;
   fill: var(--text);
 }
+.xp-fig .rx {
+  fill: var(--text);
+}
+.xp-fig .z .rx {
+  fill: var(--faint);
+}
+.xp-fig .b.dead .rx {
+  fill: var(--faint);
+  opacity: 0.6;
+}
 .xp-fig .b-s {
   font-size: 12.5px;
   fill: var(--faint);

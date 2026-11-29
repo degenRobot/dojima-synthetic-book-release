@@ -48,7 +48,8 @@
 }
 .lh-figs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 32px 0 0;
 }
@@ -259,7 +260,7 @@
     font-size: 18px;
   }
   .lh-figs {
-    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
   .lh-fig__v {
     font-size: 24px;

@@ -12,6 +12,7 @@
  * a drawn page all show the figure fully drawn. Colours, radii and fonts come from theme.css tokens.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { RISEX_PATHS, RISEX_VIEWBOX } from '../brand/partners'
 
 export type Pt = [number, number]
 type Anchor = 'start' | 'middle' | 'end'
@@ -61,6 +62,19 @@ export function T({ x, y, cls, a = 'start', children }: { x: number; y: number; 
   )
 }
 
+/** The RISEx wordmark inside a figure, `h` tall, its caps centred on `y`, placed from `x` by `a` like text. */
+export function RisexMark({ x, y, h = 13, a = 'middle' }: { x: number; y: number; h?: number; a?: Anchor }) {
+  const w = (h * 762) / 182
+  const x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2
+  return (
+    <svg className="rx" x={r1(x0)} y={r1(y - h / 2)} width={r1(w)} height={h} viewBox={RISEX_VIEWBOX} aria-hidden="true">
+      {RISEX_PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
 /** Anything that fades in at `d`. */
 export function Fd({ d, children }: { d?: number; children: ReactNode }) {
   return (
@@ -70,8 +84,8 @@ export function Fd({ d, children }: { d?: number; children: ReactNode }) {
   )
 }
 
-/** A dashed area with a title and an optional letter tag. `cls`: hot, after. */
-export function Zone({ x, y, w, h, t, tag, cls, d }: { x: number; y: number; w: number; h: number; t?: string; tag?: string; cls?: string; d?: number }) {
+/** A dashed area with a title and an optional letter tag. `logo` draws the RISEx wordmark as the title. `cls`: hot, after. */
+export function Zone({ x, y, w, h, t, tag, logo, cls, d }: { x: number; y: number; w: number; h: number; t?: string; tag?: string; logo?: boolean; cls?: string; d?: number }) {
   return (
     <g className={cx('z', cls)} style={sd(d)}>
       <rect className="z-r" x={x} y={y} width={w} height={h} rx={18} />
@@ -83,7 +97,9 @@ export function Zone({ x, y, w, h, t, tag, cls, d }: { x: number; y: number; w: 
           </text>
         </>
       ) : null}
-      {t ? (
+      {logo ? (
+        <RisexMark x={x + (tag ? 44 : 18)} y={y + 24.5} h={11} a="start" />
+      ) : t ? (
         <T x={x + (tag ? 44 : 18)} y={y + 29} cls="z-t">
           {t}
         </T>
@@ -92,7 +108,7 @@ export function Zone({ x, y, w, h, t, tag, cls, d }: { x: number; y: number; w: 
   )
 }
 
-/** A box: title plus up to two sub lines, centred (or start-aligned, or top-aligned). `cls`: key, row, note, pill, chk, dead. */
+/** A box: title plus up to two sub lines, centred (or start-aligned, or top-aligned). `logo` draws the RISEx wordmark as the title. `cls`: key, row, note, pill, chk, dead. */
 export function Box({
   x,
   y,
@@ -101,6 +117,7 @@ export function Box({
   t,
   s,
   s2,
+  logo,
   align,
   top,
   actor,
@@ -115,6 +132,7 @@ export function Box({
   t?: ReactNode
   s?: ReactNode
   s2?: ReactNode
+  logo?: boolean
   align?: 'start'
   top?: boolean
   actor?: boolean
@@ -124,7 +142,7 @@ export function Box({
 }) {
   const lines = (
     [
-      [t, 'b-t'],
+      [logo ? 'RISEx' : t, logo ? 'logo' : 'b-t'],
       [s, 'b-s'],
       [s2, 'b-s'],
     ] as [ReactNode, string][]
@@ -135,11 +153,15 @@ export function Box({
   return (
     <g className={cx('b', actor && 'actor', cls)} style={sd(d)}>
       <rect className="b-r" x={x} y={y} width={w} height={h} rx={actor ? h / 2 : undefined} />
-      {lines.map(([txt, c], i) => (
-        <T key={i} x={tx0} y={first + i * 18} cls={c} a={start ? 'start' : 'middle'}>
-          {txt}
-        </T>
-      ))}
+      {lines.map(([txt, c], i) =>
+        c === 'logo' ? (
+          <RisexMark key={i} x={tx0} y={first + i * 18 - 6} a={start ? 'start' : 'middle'} />
+        ) : (
+          <T key={i} x={tx0} y={first + i * 18} cls={c} a={start ? 'start' : 'middle'}>
+            {txt}
+          </T>
+        ),
+      )}
       {children}
     </g>
   )

@@ -25,7 +25,7 @@ export function positionFigure(): Drawing {
     <Svg kind="w" w={940} h={300} title={title}>
       <Zone x={8} y={8} w={200} h={284} t="You" d={0} />
       <Zone x={228} y={8} w={440} h={284} t="Synthetic Book" d={60} />
-      <Zone x={688} y={8} w={244} h={284} t="RISEx" d={120} />
+      <Zone x={688} y={8} w={244} h={284} logo d={120} />
       <Box x={32} y={104} w={152} h={52} t="Deposit" s="test USDC" d={140} />
       <Box x={32} y={164} w={152} h={52} t="Open" s="long or short" cls="key" d={200} />
       <Box x={252} y={56} w={392} h={224} t="Your account in the book" top d={160} />
@@ -50,7 +50,7 @@ export function positionFigure(): Drawing {
       {rows.map(([t, s], i) => (
         <Box key={t} x={12} y={160 + i * 58} w={276} h={48} t={t} s={s} cls={i === 1 ? 'key' : ''} d={220 + i * 60} />
       ))}
-      <Zone x={2} y={352} w={296} h={120} t="RISEx" d={120} />
+      <Zone x={2} y={352} w={296} h={120} logo d={120} />
       <Box x={12} y={392} w={130} h={64} t="Mid price" s="fills at" cls="key" d={300} />
       <Box x={158} y={392} w={130} h={64} t="Mark price" s="P&L follows" d={340} />
       <Ln pts={[[223, 90], [223, 218]]} cls="key" d={500} />
@@ -71,7 +71,7 @@ export function queueFigure(): Drawing {
   const wide = (
     <Svg kind="w" w={940} h={392} title={title}>
       <Zone x={8} y={8} w={656} h={376} t="Synthetic Book" d={0} />
-      <Zone x={684} y={8} w={248} h={376} t="RISEx" d={60} />
+      <Zone x={684} y={8} w={248} h={376} logo d={60} />
       <Fd d={120}>
         <T x={104} y={68} cls="hd" a="middle">
           Longs
@@ -123,7 +123,7 @@ export function queueFigure(): Drawing {
       ))}
       <Box x={10} y={258} w={280} h={54} t="Queue: 0.4 ETH long" s="waits, oldest first" cls="key" d={340} />
       <Ln pts={[[69, 214], [69, 258]]} cls="key" d={700} />
-      <Zone x={2} y={344} w={296} h={212} t="RISEx" d={60} />
+      <Zone x={2} y={344} w={296} h={212} logo d={60} />
       <Box x={10} y={384} w={280} h={88} t="One resting buy" s="0.4 ETH at the mid" s2="sized to the queue" cls="key" d={420} />
       <Pulse pts={[[150, 312], [150, 384]]} d={1200} />
       <Ln pts={[[150, 312], [150, 384]]} cls="key" d={840} />

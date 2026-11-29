@@ -1,0 +1,115 @@
+/* Shared Labs masthead, based on the Dojima site navigation. */
+.labs-masthead {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 48px);
+  min-height: 58px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  background: #14100e;
+  color: #f2efe9;
+  font: 400 13px/1.25 'Fragment Mono', ui-monospace, monospace;
+}
+
+.labs-masthead .labs-masthead-brand {
+  padding: 6px 9px 6px 11px;
+  border: 1px solid #b9b2a8;
+  outline: 1px solid #655e56;
+  outline-offset: 3px;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  color: #f2efe9;
+  text-decoration: none;
+}
+
+.labs-masthead-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+
+.labs-masthead .labs-masthead-links a,
+.labs-masthead .labs-masthead-menu a {
+  color: #b9b2a8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.labs-masthead .labs-masthead-links a:hover,
+.labs-masthead .labs-masthead-menu a:hover,
+.labs-masthead a[aria-current='page'] {
+  color: #f2efe9;
+}
+
+.labs-masthead a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: #f0593c;
+  text-underline-offset: 5px;
+}
+
+.labs-masthead a:focus-visible,
+.labs-masthead summary:focus-visible {
+  outline: 2px solid #f0593c;
+  outline-offset: 4px;
+}
+
+.labs-masthead-background {
+  margin-left: auto;
+}
+
+.labs-masthead-testnet::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #f0b23c;
+  content: '';
+}
+
+.labs-masthead-menu {
+  display: none;
+  position: relative;
+  margin-left: auto;
+}
+
+.labs-masthead-menu summary {
+  list-style: none;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.labs-masthead-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.labs-masthead-menu nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  min-width: 215px;
+  padding: 8px;
+  border: 1px solid #655e56;
+  background: #221e19;
+}
+
+.labs-masthead-menu a {
+  padding: 10px;
+}
+
+@media (max-width: 700px) {
+  .labs-masthead-links {
+    display: none;
+  }
+
+  .labs-masthead-menu {
+    display: block;
+  }
+
+  .labs-masthead-background {
+    margin-left: 0;
+  }
+}
