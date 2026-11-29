@@ -2,7 +2,7 @@
 
 ETH and BTC perpetual traders match one another at the RISEx mid. Unmatched orders join one queue per market and are mirrored by a resting post-only order on RISEx. Liquidity providers bear the hedge’s funding, execution and bad-debt costs.
 
-- [Live RISE testnet demo](https://dojima-testnet.vercel.app/#/trade/eth/synthetic)
+- [Live RISE testnet demo](https://labs.dojima-fi.xyz/book/#/trade/eth/synthetic)
 - [Testnet addresses and deployment provenance](deploy/testnet.json)
 - [Standalone screenshots](docs/showcase/README.md)
 - [Dojima Finance](https://www.dojima-fi.xyz)
