@@ -1,0 +1,30 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in backend/keeper/shared/fork-kit.ts"
+condition = "AND"
+regexTarget = "line"
+paths = ['^backend/keeper/shared/fork\-kit\.ts$']
+regexes = ['(?i)0x(?:1c9909ef68ac870ddb788dce6955c4ac77a77a4c|40c6c8c28789853c7efd823ab20824bbd71718a8a5915e855f6f288c9a26ad00|6da86f486b5e6536358f5b122dbe184522ca0ee3)[^a-f0-9]']
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in contracts/test/synthetic-book/TestnetSetup.sol"
+condition = "AND"
+regexTarget = "line"
+paths = ['^contracts/test/synthetic\-book/TestnetSetup\.sol$']
+regexes = ['(?i)0x(?:1C9909EF68aC870ddb788dcE6955C4AC77A77a4C)[^a-f0-9]']
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in contracts/test/synthetic-book/UpgradeInPlace.t.sol"
+condition = "AND"
+regexTarget = "line"
+paths = ['^contracts/test/synthetic\-book/UpgradeInPlace\.t\.sol$']
+regexes = ['(?i)0x(?:1C9909EF68aC870ddb788dcE6955C4AC77A77a4C)[^a-f0-9]']
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in deploy/testnet.json"
+condition = "AND"
+regexTarget = "line"
+paths = ['^deploy/testnet\.json$']
+regexes = ['(?i)0x(?:1C9909EF68aC870ddb788dcE6955C4AC77A77a4C)[^a-f0-9]']

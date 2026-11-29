@@ -1,0 +1,22 @@
+{
+  "installCommand": "cd .. && npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/risex-testnet/:path*",
+      "destination": "https://api.testnet.rise.trade/:path*"
+    }
+  ]
+}

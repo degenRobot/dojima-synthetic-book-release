@@ -1,0 +1,167 @@
+/* How it works (HowPage.tsx): page width and the pieces the shared explainer kit does not have. Tokens only. */
+.desk .desk-main.labs.labs-how {
+  width: min(1200px, 92%);
+  padding-top: 32px;
+}
+.xp.how .xp-hero .eyebrow {
+  margin: 0;
+  font: 500 12.5px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--faint);
+}
+.xp.how .xp-hero__art {
+  padding: 22px 20px 14px;
+  border-radius: var(--radius-xl);
+  background-color: var(--surface);
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 8%, transparent) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+  box-shadow: var(--shadow);
+}
+.how-compare th:first-child {
+  width: 22%;
+}
+.xp-table.how-compare tbody th {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+  font: 500 14px/1.5 var(--sans);
+  color: var(--text);
+}
+.how-compare td:nth-child(2) {
+  width: 34%;
+}
+.how-addresses {
+  margin-top: 22px;
+}
+.how-addresses .xp-table td {
+  word-break: break-all;
+}
+.how-addresses .xp-table td:first-child {
+  word-break: normal;
+  white-space: nowrap;
+}
+.how-hub {
+  margin-top: 18px;
+}
+
+/* ---------- Try the matching ---------- */
+.how-try {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+  padding: 24px 26px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.how-try__controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.how-try__controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: baseline;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.how-try__controls b {
+  font: 300 24px/1 var(--serif);
+  letter-spacing: var(--display-track);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.how-try__controls input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.how-try__bars {
+  display: grid;
+  gap: 10px;
+}
+.how-try__row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+.how-try__track {
+  display: flex;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.how-try__track i,
+.how-try__key i {
+  display: block;
+  height: 100%;
+  transition: width 0.25s var(--ease);
+}
+.how-try i.m {
+  background: var(--up);
+}
+.how-try i.w {
+  background: var(--accent);
+}
+.how-try__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding-left: 68px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.how-try__key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.how-try__key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.how-try__out {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.how-try__out b {
+  color: var(--text);
+  font-weight: 600;
+}
+.how-try__live {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .how-try__track i {
+    transition: none;
+  }
+}
+@media (max-width: 700px) {
+  .how-try {
+    padding: 18px;
+  }
+  .how-try__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how-try__key {
+    padding-left: 0;
+  }
+  .how-compare th:first-child,
+  .how-compare td:nth-child(2) {
+    width: auto;
+  }
+}

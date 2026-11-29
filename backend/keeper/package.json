@@ -1,0 +1,26 @@
+{
+  "name": "@dojima/keeper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "start:book": "vite-node book/main.ts",
+    "rehearse:book": "vite-node book/rehearsal.ts",
+    "start:sim": "vite-node sim/main.ts",
+    "rehearse:sim": "vite-node sim/rehearsal.ts",
+    "test": "vitest run",
+    "start": "vite-node book/main.ts"
+  },
+  "dependencies": {
+    "@dojima/book-sdk": "*",
+    "@dojima/risex": "*",
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "~5.8.3",
+    "vite-node": "3.2.4",
+    "vitest": "^3.2.0"
+  }
+}

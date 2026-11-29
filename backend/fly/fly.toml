@@ -1,0 +1,54 @@
+# The testnet backend as one Fly app: read-only API plus keeper lanes on a single machine.
+# Deploy from the repository root: fly deploy -c backend/fly/fly.toml
+# See docs/operations.md for run instructions.
+app = "dojima-book-testnet"
+# Tokyo: RISE's sequencer and RISEx run there, so reads and transactions take the shortest path
+primary_region = "nrt"
+# Swap is a cushion for start-up, when every Node process loads at once. It must stay above the first table:
+# below `[[vm]]` TOML reads it as part of that table and Fly ignores it (which is what happened until November 2026).
+swap_size_mb = 512
+
+[build]
+  dockerfile = "Dockerfile"
+
+[[vm]]
+  # One dedicated CPU and 2 GB. A shared vCPU is guaranteed only 6.25% of a core once its burst balance is spent, so
+  # shared-cpu-2x left seven Node processes with an eighth of a core: 65 to 94% of CPU time was withheld, chain reads
+  # slowed, and Ponder (which runs at low priority) stopped answering. Measured on 17 November 2026.
+  size = "performance-1x"
+  memory = "2gb"
+
+[mounts]
+  source = "dojima_book_testnet_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[[restart]]
+  policy = "always"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+  # Liveness only: 200 whenever the API process answers. Fly routes only to a machine whose check passes, so this must
+  # not be /health, whose 503 for one stale data set would take every route offline. Data health:
+  # https://dojima-book-testnet.fly.dev/health (and `fly checks list` for the lanes check below)
+  [[http_service.checks]]
+    grace_period = "60s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/live"
+
+# Every lane at once: 200 only when each service is running and its own health endpoint is healthy.
+# Not exposed publicly; see it with `fly checks list` or `fly ssh console -C "wget -qO- localhost:9100/status"`.
+[checks.lanes]
+  type = "http"
+  port = 9100
+  path = "/status"
+  method = "GET"
+  grace_period = "120s"
+  interval = "30s"
+  timeout = "5s"

@@ -1,0 +1,70 @@
+{
+  "chainId": 11155931,
+  "proxyAdmin": "0x515a3B0B71819F7FE72B7C0FeE9A6f789000708C",
+  "risex": {
+    "router": "0x980b8621b8e03c3f396e1dc34c00b14d84f2a20f",
+    "perpsManager": "0x6b3cb699940a1a1814c71b8260a01eac86f26572",
+    "collateralManager": "0x12a62f302e2083bb75d28a4087367580741ad000",
+    "accessManager": "0x1C9909EF68aC870ddb788dcE6955C4AC77A77a4C",
+    "oracle": "0xb588f71d964a8cdbfa0b4c2a918ccb659a6ef2ea",
+    "usdc": "0x8c49baeec2ea2356598ef33ea5dd52267643e677"
+  },
+  "syntheticBook": {
+    "proxy": "0xb070893EC0a416AC72ddD77D226f9513B327B1f1",
+    "implementation": "0xB61Bc0d48cB81ACA45BbB73c71b69515bb46862b",
+    "marketId": 2,
+    "design": "queue (SyntheticQueueBook), also the order router for the other books",
+    "firstDesignDeployTx": "0x3819f948b583938e208fe1a17866f9c7f7dafe953cd8be82629a1c0395d1144a",
+    "firstDesignUpgradeTx": "0x519681c14e1ba806ac27e94a4ccec39bd3daad3b1c29b03c5383977596f0d70b",
+    "queueImplementationDeployTx": "0x6194fed87feffa800a88a7a14f555a0e9d34a09feeb6c772714646a67bef5c4a",
+    "queueUpgradeTx": "0x3bac37341191b0a588268e3fb4c4647f223acc2d20911f4a379751787e094b29",
+    "queueUpgradeBlock": 59494968,
+    "queueImplementationV1": "0x101023768E973AEde3b00521BbF03291153C7f6d",
+    "expiryUpgradeTx": "0x83aafcfd9733aaa1f092d96828ce838bc47df4048b5bd49f5be4f314cb4ca598",
+    "expiryUpgradeBlock": 59548957,
+    "restingTtlUnits": 2,
+    "routerUpgradeTx": "0xcd38aecd209817f6f16651ad5bef4eebc74bd4d9b342efbd5df88277746423c8",
+    "routerUpgradeBlock": 59561428,
+    "routerImplementationV1": "0x763989136C6a2C926f2aF2D1357e085B06a8E600",
+    "routerLibrary": "0xbc78Dc1adAB97251D1e7350b28c55fadd403E7Df",
+    "gasGuardUpgradeTx": "0xa9316d34a244490d2c9306d4545992473f5e5f32b06792c920ce6c880cfdd352",
+    "gasGuardUpgradeBlock": 59562517,
+    "feeUpgradeBlock": 59630370,
+    "feeUpgradeTx": "0x82d5d4d19a1220833519681d403e613bbf77695c61896d2d43c6eb349f35e4c0"
+  },
+  "syntheticBookBtc": {
+    "proxy": "0x4CebD759CE967967Ca922eA63B6FB96d8fa4B8fb",
+    "implementation": "0x6dc2006708Da8a9091fe165a0E44635cf0CAE166",
+    "marketId": 1,
+    "design": "queue (SyntheticQueueBookRouted), orders placed through the ETH book's router",
+    "orderRouter": "0xb070893EC0a416AC72ddD77D226f9513B327B1f1",
+    "proxyDeployTx": "0x695706033dd34723615956593a5e22b311e06b9bfce2e1d1fed5dfdbff85ec06",
+    "proxyDeployBlock": 59561429,
+    "registeredTx": "0xc28d1688d19f257bec8894c92bac0cdea18aa109a40d2ca63c5ac319dbf50d0f",
+    "implementationV1": "0xEcCD84aa52fFED0011a39c045023190543Ae7474",
+    "gasGuardUpgradeTx": "0x4b019d73319d94fe14d013e469343a7834a5f027e96601b38776fbfedc49cd47",
+    "gasGuardUpgradeBlock": 59562518,
+    "restingTtlUnits": 2,
+    "minOrderSize": "0.0001 BTC",
+    "feeUpgradeBlock": 59630370
+  },
+  "proxies": {
+    "syntheticBook": "0xb070893EC0a416AC72ddD77D226f9513B327B1f1"
+  },
+  "implementations": {
+    "syntheticBook": "0xB61Bc0d48cB81ACA45BbB73c71b69515bb46862b"
+  },
+  "provenance": {
+    "importedFrom": "181ccd5d65d281dcc44c59db41cbdf10fa65df75",
+    "bytecodeComparison": "Runtime compared after resolving immutable values and linked libraries and excluding Solidity metadata.",
+    "historicalSource": "6b49af72197c0e4208ecd64da28574387419d73b",
+    "historicalRuntimeMatches": [
+      "SyntheticQueueBook",
+      "SyntheticQueueBookRouted"
+    ],
+    "importedRuntimeDiffers": [
+      "SyntheticQueueBook",
+      "SyntheticQueueBookRouted"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@dojima/book-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "@dojima/book-sdk": "*",
+    "viem": "^2.31.0"
+  }
+}

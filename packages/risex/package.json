@@ -1,0 +1,21 @@
+{
+  "name": "@dojima/risex",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RISEx client, order packing, EIP-712 and market-data helpers shared by the app and the keeper",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.0"
+  }
+}

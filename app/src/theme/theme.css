@@ -1,0 +1,713 @@
+/*
+ * The one theme for the Dojima Labs apps: Washi Desk. Warm paper, ink, one vermilion accent, light serif headlines,
+ * pill buttons and soft raised cards, from the Dojima design system.
+ *
+ * Every colour, font, radius and shadow a surface uses is a token here; component stylesheets reference tokens
+ * only. Light by default, dark when the system asks for it or the reader picks it (data-mode on <html>, set by
+ * theme.ts). This file is shared byte for byte between the Labs apps: keep it free of app-specific names.
+ *
+ * Load it after every other stylesheet so the shared component layer at the end wins.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap');
+
+/* ---------- Light (default) ---------- */
+:root {
+  --bg: #f8f5ee;
+  --surface: #fffdf8;
+  --surface-2: #f0ebe0;
+  --card: rgb(255 253 248 / 0.66);
+  --border: rgb(30 26 21 / 0.1);
+  --border-strong: rgb(30 26 21 / 0.22);
+  --grid: rgb(30 26 21 / 0.07);
+  --text: #1e1a15;
+  --muted: #625a4e;
+  --faint: #71695c;
+  --accent: #cc4628;
+  --accent-hover: #b63c21;
+  /* The accent as small text: 5.3:1 on the canvas, where --accent is 4.3:1. */
+  --accent-strong: #b63c21;
+  /* Primary buttons: white on this is 4.7:1. */
+  --accent-fill: #cc4628;
+  --accent-text: #ffffff;
+  --accent-soft: rgb(204 70 40 / 0.1);
+  --button: #1e1a15;
+  --button-text: #f8f5ee;
+  --up: #2c6a4a;
+  --down: #a9442d;
+  --up-soft: rgb(44 106 74 / 0.12);
+  --down-soft: rgb(169 68 45 / 0.12);
+  --warn: #8d6110;
+  --warn-soft: rgb(190 140 50 / 0.13);
+  --borrow: #cc4628;
+  --util: #3d5a80;
+  --wash-1: rgb(204 70 40 / 0.16);
+  --wash-2: rgb(204 70 40 / 0.05);
+  --soft: rgb(30 26 21 / 0.05);
+  --hover: rgb(30 26 21 / 0.03);
+  --bar: rgb(248 245 238 / 0.86);
+  --seg-on: #fffdf8;
+  --focus: #1e1a15;
+  --shadow: 0 1px 2px rgb(48 36 22 / 0.06), 0 24px 44px -28px rgb(48 36 22 / 0.35);
+  --shadow-surface: inset 0 0 0 1px rgb(30 26 21 / 0.08);
+  --shadow-seg: 0 1px 2px rgb(48 36 22 / 0.08), 0 4px 10px -6px rgb(48 36 22 / 0.25);
+  --shadow-input: inset 0 0 0 1px rgb(30 26 21 / 0.12);
+  --shadow-input-focus: inset 0 0 0 1.5px #1e1a15;
+  --shadow-sheet: 0 40px 90px -30px rgb(48 36 22 / 0.45), inset 0 0 0 1px rgb(30 26 21 / 0.06);
+  --shadow-chip: inset 0 0 0 1px rgb(30 26 21 / 0.12);
+  --backdrop: rgb(40 32 22 / 0.28);
+  --band-bg: #1e1a15;
+  --band-text: #f3ede2;
+  --band-muted: #b4aa9b;
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.018 .07' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .22  0 0 0 1.4 -.72'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='.10'/></svg>");
+  color-scheme: light;
+}
+
+/* ---------- Dark: the system asks and the reader has not chosen, or the reader picked it ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    --bg: #0d0b0a;
+    --surface: #161311;
+    --surface-2: #1f1b18;
+    --card: rgb(22 19 17 / 0.7);
+    --border: rgb(255 236 214 / 0.07);
+    --border-strong: rgb(255 236 214 / 0.16);
+    --grid: rgb(255 236 214 / 0.06);
+    --text: #ece6dc;
+    --muted: #a39a8d;
+    --faint: #8d8376;
+    --accent: #ee5a37;
+    --accent-hover: #ff6a46;
+    --accent-strong: #ee5a37;
+    --accent-fill: #c4401f;
+    --accent-text: #ffffff;
+    --accent-soft: rgb(238 90 55 / 0.14);
+    --button: #ece6dc;
+    --button-text: #0d0b0a;
+    --up: #63c79a;
+    --down: #ef6f6c;
+    --up-soft: rgb(99 199 154 / 0.14);
+    --down-soft: rgb(239 111 108 / 0.14);
+    --warn: #e7b04b;
+    --warn-soft: rgb(231 176 75 / 0.12);
+    --borrow: #ee5a37;
+    --util: #8fb0de;
+    --wash-1: rgb(238 90 55 / 0.2);
+    --wash-2: rgb(238 90 55 / 0.05);
+    --soft: rgb(255 236 214 / 0.06);
+    --hover: rgb(255 236 214 / 0.03);
+    --bar: rgb(13 11 10 / 0.84);
+    --seg-on: #2a2521;
+    --focus: #ece6dc;
+    --shadow: inset 0 0 0 1px rgb(255 236 214 / 0.06), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+    --shadow-surface: inset 0 0 0 1px rgb(255 236 214 / 0.06);
+    --shadow-seg: inset 0 1px 0 rgb(255 244 230 / 0.04);
+    --shadow-input: inset 0 0 0 1px rgb(255 236 214 / 0.1);
+    --shadow-input-focus: inset 0 0 0 1.5px #ece6dc;
+    --shadow-sheet: inset 0 0 0 1px rgb(255 236 214 / 0.08), 0 40px 90px -30px rgb(0 0 0 / 0.95);
+    --shadow-chip: inset 0 0 0 1px rgb(255 236 214 / 0.08);
+    --backdrop: rgb(5 4 3 / 0.6);
+    --band-bg: #161311;
+    --band-text: #ece6dc;
+    --band-muted: #a39a8d;
+    --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.018 .07' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .84  0 0 0 1.4 -.72'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='.025'/></svg>");
+    color-scheme: dark;
+  }
+}
+:root[data-mode='dark'] {
+  --bg: #0d0b0a;
+  --surface: #161311;
+  --surface-2: #1f1b18;
+  --card: rgb(22 19 17 / 0.7);
+  --border: rgb(255 236 214 / 0.07);
+  --border-strong: rgb(255 236 214 / 0.16);
+  --grid: rgb(255 236 214 / 0.06);
+  --text: #ece6dc;
+  --muted: #a39a8d;
+  --faint: #8d8376;
+  --accent: #ee5a37;
+  --accent-hover: #ff6a46;
+  --accent-strong: #ee5a37;
+  --accent-fill: #c4401f;
+  --accent-text: #ffffff;
+  --accent-soft: rgb(238 90 55 / 0.14);
+  --button: #ece6dc;
+  --button-text: #0d0b0a;
+  --up: #63c79a;
+  --down: #ef6f6c;
+  --up-soft: rgb(99 199 154 / 0.14);
+  --down-soft: rgb(239 111 108 / 0.14);
+  --warn: #e7b04b;
+  --warn-soft: rgb(231 176 75 / 0.12);
+  --borrow: #ee5a37;
+  --util: #8fb0de;
+  --wash-1: rgb(238 90 55 / 0.2);
+  --wash-2: rgb(238 90 55 / 0.05);
+  --soft: rgb(255 236 214 / 0.06);
+  --hover: rgb(255 236 214 / 0.03);
+  --bar: rgb(13 11 10 / 0.84);
+  --seg-on: #2a2521;
+  --focus: #ece6dc;
+  --shadow: inset 0 0 0 1px rgb(255 236 214 / 0.06), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+  --shadow-surface: inset 0 0 0 1px rgb(255 236 214 / 0.06);
+  --shadow-seg: inset 0 1px 0 rgb(255 244 230 / 0.04);
+  --shadow-input: inset 0 0 0 1px rgb(255 236 214 / 0.1);
+  --shadow-input-focus: inset 0 0 0 1.5px #ece6dc;
+  --shadow-sheet: inset 0 0 0 1px rgb(255 236 214 / 0.08), 0 40px 90px -30px rgb(0 0 0 / 0.95);
+  --shadow-chip: inset 0 0 0 1px rgb(255 236 214 / 0.08);
+  --backdrop: rgb(5 4 3 / 0.6);
+  --band-bg: #161311;
+  --band-text: #ece6dc;
+  --band-muted: #a39a8d;
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.018 .07' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .84  0 0 0 1.4 -.72'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='.025'/></svg>");
+  color-scheme: dark;
+}
+
+/* ---------- Mode-independent ---------- */
+:root {
+  --on-color: #ffffff;
+  --sans: 'Host Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --tracking-tight: -0.02em;
+  /* The sticky header's height, for anything that sticks under it. */
+  --bar-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Headings: Newsreader roman, light, tight. */
+  --display-weight: 300;
+  --display-track: -0.02em;
+  --h1-size: 46px;
+  --h1-size-phone: 34px;
+
+  /* The landing page's palette (dojima-fi.xyz), the same in both modes: ink, paper and the vermilion seal. */
+  --ink: #14100e;
+  --paper: #f3ecdc;
+  --verm: #e2462b;
+  --verm-light: #f0593c;
+  /* Network chip colours: mainnet is the up colour, testnet the warning amber. */
+  --net-mainnet: var(--up);
+  --net-testnet: var(--warn);
+
+  /* Older names still used by some views. */
+  --good: var(--up);
+  --bad: var(--down);
+  --info: var(--util);
+  --good-bg: var(--up-soft);
+  --bad-bg: var(--down-soft);
+  --warn-bg: var(--warn-soft);
+  --info-bg: var(--surface-2);
+}
+
+/* =====================================================================================================
+ * Shared component layer. Generic class names only: what every Labs app's kit uses.
+ * ===================================================================================================== */
+
+body {
+  background-color: var(--bg);
+  background-image: var(--paper-grain);
+  color: var(--text);
+}
+::selection {
+  background: var(--accent-soft);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+a {
+  color: var(--accent-strong);
+}
+
+/* Type: one light serif display face for page titles and section heads, sans for everything else. */
+.display,
+.desk h1,
+.labs h1 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-track);
+  font-style: normal;
+}
+.eyebrow,
+.kicker {
+  font: 500 12.5px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--faint);
+}
+.lede {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Brand lockup (Wordmark.tsx): "Dojima" in sans, then the product name in italic serif. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark-seal {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 5px;
+  background: var(--accent);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 248 240 / 0.55),
+    inset 0 0 0 3px var(--accent);
+}
+.wordmark-seal::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgb(255 248 240 / 0.92);
+}
+.wordmark-word {
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0.01em;
+}
+.wordmark .surface-tag {
+  font: italic 400 18px/1 var(--serif);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.accent-word {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Header: glass bar, brand left, centred nav with a 2px accent underline on the current item, controls right. */
+.desk .desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+  padding: 0 max(4vw, 20px);
+  border-bottom: 0;
+  background: var(--bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.desk .desk-nav > .connect {
+  justify-self: end;
+  margin-left: 0;
+  gap: 8px;
+}
+.mono-nav,
+.desk .desk-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.mono-nav a,
+.desk .desk-nav nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font: 500 13.5px/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.mono-nav a:hover,
+.desk .desk-nav nav a:hover,
+.mono-nav a[aria-current],
+.desk .desk-nav nav a[aria-current] {
+  color: var(--text);
+  text-decoration: none;
+}
+.mono-nav a[aria-current]::after,
+.desk .desk-nav nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* Footer */
+.desk .desk-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  justify-content: space-between;
+  margin-top: 96px;
+  padding: 36px max(4vw, 20px) 44px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  font: 400 13px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--faint);
+}
+.desk .desk-footer a {
+  color: var(--faint);
+}
+.desk .desk-footer a:hover {
+  color: var(--text);
+}
+
+/* Network chip (NetworkChip.tsx): green for RISE mainnet, amber for testnet. */
+.net-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 500 12.5px/1 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--soft);
+}
+.net-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.net-chip-detail {
+  white-space: pre;
+}
+.net-chip[data-network='mainnet'] {
+  color: var(--net-mainnet);
+  background: var(--up-soft);
+}
+.net-chip[data-network='testnet'] {
+  color: var(--net-testnet);
+  background: var(--warn-soft);
+}
+
+/* Light, dark or follow the system (ModeToggle.tsx): a segmented control. */
+.mode-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.mode-toggle button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--faint);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.mode-toggle button:hover {
+  color: var(--text);
+}
+.mode-toggle button[aria-pressed='true'] {
+  background: var(--seg-on);
+  color: var(--text);
+  box-shadow: var(--shadow-seg);
+}
+
+/* Buttons: pills. Primary is the accent, secondary is quiet paper, ghost is a hairline. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform 0.15s var(--ease),
+    background 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.btn-primary {
+  background: var(--accent-fill);
+  color: var(--accent-text);
+  box-shadow: none;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+:root[data-mode='dark'] .btn-primary:hover:not(:disabled) {
+  background: var(--accent-fill);
+  filter: brightness(1.08);
+}
+.btn-primary:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  box-shadow: var(--shadow-chip);
+  opacity: 1;
+}
+.btn-ghost,
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  box-shadow: var(--shadow-chip);
+}
+.btn-ghost:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.btn-quiet {
+  min-height: auto;
+  padding: 0 8px;
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+.btn-quiet:hover {
+  color: var(--text);
+}
+.btn-good {
+  background: var(--up);
+  color: var(--bg);
+}
+.btn-bad {
+  background: var(--down);
+  color: var(--bg);
+}
+.btn-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.btn:disabled {
+  cursor: not-allowed;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-lg {
+  min-height: 54px;
+  padding: 0 24px;
+  font-size: 15.5px;
+}
+.link {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Cards: raised paper, 16px radius, soft shadow. */
+.card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.card-head h2 {
+  font: 600 15px/1.3 var(--sans);
+  letter-spacing: -0.005em;
+}
+
+/* Notices: a tinted well with a dot of colour, no hard left rule. */
+.notice {
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.notice-info {
+  background: var(--soft);
+  border-left: 0;
+}
+.notice-warn {
+  background: var(--warn-soft);
+  border-left: 0;
+}
+.notice-bad {
+  background: var(--down-soft);
+  border-left: 0;
+}
+.notice-good {
+  background: var(--up-soft);
+  border-left: 0;
+}
+
+/* Inputs */
+.field-input {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-input);
+}
+.field-input:focus-within {
+  border-color: transparent;
+  box-shadow: var(--shadow-input-focus);
+}
+.field-input input {
+  font-size: 19px;
+}
+
+/* Segmented controls and chips */
+.segmented,
+.switcher {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.segmented button,
+.switcher button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--faint);
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.segmented button.active,
+.segmented button[aria-pressed='true'],
+.segmented button[aria-selected='true'],
+.switcher button[aria-pressed='true'] {
+  background: var(--seg-on);
+  color: var(--text);
+  box-shadow: var(--shadow-seg);
+}
+.chip {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-chip);
+  color: var(--muted);
+}
+.chip.active,
+.chip[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+/* Transaction steps */
+.tx-step {
+  border-radius: var(--radius-md);
+}
+
+/* Toasts */
+.p-toast {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Tables */
+.desk table th,
+.positions th {
+  font: 500 12px/1.3 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--faint);
+}
+
+/* Phones: two rows. Brand and controls on the first, the nav across the second. */
+@media (max-width: 760px) {
+  :root {
+    --bar-h: 94px;
+  }
+  .desk .desk-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    gap: 6px 12px;
+    padding: 10px 16px 4px;
+  }
+  .desk .desk-nav > .connect {
+    margin-left: auto;
+  }
+  .desk .desk-nav nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .desk .desk-nav nav::-webkit-scrollbar {
+    display: none;
+  }
+  .desk .desk-nav nav a {
+    padding: 0 10px;
+  }
+  .desk .desk-nav nav a:first-child {
+    padding-left: 0;
+  }
+  .desk .desk-nav nav a:first-child[aria-current]::after {
+    left: 0;
+  }
+}
+@media (max-width: 520px) {
+  .wordmark .surface-tag {
+    font-size: 16px;
+  }
+  .net-chip {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+  .net-chip::before {
+    margin-right: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .mode-toggle button,
+  .mono-nav a {
+    transition: none;
+  }
+}

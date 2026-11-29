@@ -1,0 +1,27 @@
+{
+  "name": "@dojima/book-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Synthetic Book event catalog and chain readers",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./state": {
+      "types": "./src/state.d.ts",
+      "default": "./src/state.mjs"
+    },
+    "./episodes": {
+      "types": "./src/episodes.d.ts",
+      "default": "./src/episodes.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test src/*.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.31.0"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "comment": "Read API, ETH and BTC keepers, and optional simulated traders. Keeper services default to observe without their own dedicated keys.",
+  "env": {
+    "RISEX_NETWORK": "testnet",
+    "KEEPER_CHAIN_ID": "11155931",
+    "KEEPER_KEY_LOCK_DIR": "/data/keys",
+    "KEEPER_HEALTH_HOST": "127.0.0.1"
+  },
+  "services": [
+    {
+      "name": "api",
+      "product": "shared",
+      "about": "Read-only API for the app: experiment activity, credit accounts, the book's queue and fills, and the RISEx API proxy",
+      "cwd": "backend/api",
+      "command": [
+        "node",
+        "index.mjs"
+      ],
+      "env": {
+        "PORT": "8080",
+        "CHAIN_ID": "11155931",
+        "LABS_ADDRESSES": "/app/deploy/testnet.json",
+        "KEEPER_JOURNAL": "/data/book-journal.json",
+        "BOOK_EPISODES_FILES": "ETH=/data/book-episodes.json,BTC=/data/book-btc-episodes.json",
+        "KEEPER_MODE": "book",
+        "SIM_SUMMARY_FILE": "/data/sim-traders-summary.json",
+        "POOL_HISTORY_FILE": "/data/pool-history.json",
+        "LABS_RPC_DEFAULT": "https://indexing.testnet.riselabs.xyz",
+        "LABS_ROUTE_DEADLINE_MS": "10000"
+      },
+      "health": {
+        "port": 8080,
+        "path": "/health"
+      }
+    },
+    {
+      "name": "book",
+      "product": "book",
+      "about": "Synthetic queue book: settles RISEx fills, re-prices and refreshes the resting order (tendOrder), liquidates traders",
+      "cwd": "backend/keeper",
+      "command": [
+        "/app/node_modules/.bin/vite-node",
+        "book/main.ts"
+      ],
+      "env": {
+        "KEEPER_BOOK": "0xb070893EC0a416AC72ddD77D226f9513B327B1f1",
+        "KEEPER_JOURNAL": "/data/book-journal.json",
+        "KEEPER_EPISODES": "/data/book-episodes.json",
+        "KEEPER_HEALTH_PORT": "9102"
+      },
+      "secrets": {
+        "BOOK_KEEPER_KEY": "KEEPER_TESTNET_PRIVATE_KEY"
+      },
+      "executeEnv": {
+        "KEEPER_EXECUTE": "YES"
+      },
+      "health": {
+        "port": 9102,
+        "path": "/health"
+      }
+    },
+    {
+      "name": "book-btc",
+      "product": "book",
+      "about": "Synthetic queue book for BTC (a routed book: its orders go through the ETH book's router): settles fills, re-prices the resting order, liquidates",
+      "cwd": "backend/keeper",
+      "command": [
+        "/app/node_modules/.bin/vite-node",
+        "book/main.ts"
+      ],
+      "env": {
+        "KEEPER_LANE": "book-btc",
+        "KEEPER_BOOK": "0x4CebD759CE967967Ca922eA63B6FB96d8fa4B8fb",
+        "KEEPER_FROM_BLOCK": "59561429",
+        "KEEPER_TEND_BPS": "25",
+        "KEEPER_TEND_MIN_INTERVAL_MS": "10000",
+        "KEEPER_JOURNAL": "/data/book-btc-journal.json",
+        "KEEPER_EPISODES": "/data/book-btc-episodes.json",
+        "KEEPER_HEALTH_PORT": "9105"
+      },
+      "secrets": {
+        "BOOK_BTC_KEEPER_KEY": "KEEPER_TESTNET_PRIVATE_KEY"
+      },
+      "executeEnv": {
+        "KEEPER_EXECUTE": "YES"
+      },
+      "health": {
+        "port": 9105,
+        "path": "/health"
+      }
+    },
+    {
+      "name": "sim-traders",
+      "product": "book",
+      "default": false,
+      "about": "Simulated traders on the ETH and BTC books (issue 59): its own generated wallets, funded from one funder key, open and close at random so the book has live activity. Off by default: SERVICES_ADD=sim-traders turns it on",
+      "cwd": "backend/keeper",
+      "command": [
+        "/app/node_modules/.bin/vite-node",
+        "sim/main.ts"
+      ],
+      "env": {
+        "SIM_MARKETS": "ETH,BTC",
+        "SIM_BOOK_ETH": "0xb070893EC0a416AC72ddD77D226f9513B327B1f1",
+        "SIM_BOOK_BTC": "0x4CebD759CE967967Ca922eA63B6FB96d8fa4B8fb",
+        "SIM_WALLETS_FILE": "/data/sim-traders.json",
+        "SIM_SUMMARY_FILE": "/data/sim-traders-summary.json",
+        "KEEPER_JOURNAL": "/data/sim-traders-journal.json",
+        "KEEPER_HEALTH_PORT": "9106"
+      },
+      "secrets": {
+        "SIM_FUNDER_KEY": "KEEPER_TESTNET_PRIVATE_KEY"
+      },
+      "executeEnv": {
+        "KEEPER_EXECUTE": "YES"
+      },
+      "health": {
+        "port": 9106,
+        "path": "/health"
+      }
+    }
+  ]
+}

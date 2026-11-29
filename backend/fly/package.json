@@ -1,0 +1,11 @@
+{
+  "name": "@dojima/fly",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Runs the testnet backend (read-only API and keeper lanes) on one Fly machine",
+  "scripts": {
+    "start": "node supervisor.mjs",
+    "test": "node --test supervisor.test.mjs"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+app/test-results/
+app/playwright-report/
+contracts/cache/
+contracts/out/
+contracts/broadcast/**/dry-run/
+.vercel/
