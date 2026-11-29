@@ -36,8 +36,19 @@ for (const [size, viewport] of [
         await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
         const headerBackground = colorScheme === 'dark' ? 'rgba(13, 11, 10, 0.84)' : 'rgba(248, 245, 238, 0.86)'
         await expect(page.getByRole('banner')).toHaveCSS('background-color', headerBackground)
+        if (name === 'how') {
+          await expect(page.getByRole('link', { name: /^Source code/ })).toHaveAttribute('href', 'https://github.com/degenRobot/dojima-synthetic-book-release')
+          await expect(page.getByRole('link', { name: /^The queue design/ })).toHaveAttribute('href', 'https://github.com/degenRobot/dojima-synthetic-book-release/blob/main/docs/design/synthetic-book-queue.md')
+          await expect(page.getByRole('link', { name: /^Fee models/ })).toHaveAttribute('href', 'https://github.com/degenRobot/dojima-synthetic-book-release/blob/main/docs/research/fee-models-2026-11.md')
+        }
         await page.screenshot({ path: info.outputPath(`${name}.png`), animations: 'disabled', fullPage: true })
       }
+      const theme = page.getByRole('button', { name: 'Dark mode' })
+      await expect(theme).toHaveAttribute('aria-pressed', String(colorScheme === 'dark'))
+      await theme.click()
+      await expect(theme).toHaveAttribute('aria-pressed', String(colorScheme !== 'dark'))
+      const switchedBackground = colorScheme === 'dark' ? 'rgba(248, 245, 238, 0.86)' : 'rgba(13, 11, 10, 0.84)'
+      await expect(page.getByRole('banner')).toHaveCSS('background-color', switchedBackground)
       expect(marketReads.length).toBeGreaterThan(0)
       expect(errors).toEqual([])
     })

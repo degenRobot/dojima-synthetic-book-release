@@ -18,7 +18,7 @@ import '../book/how.css'
 
 const BASE = '/how'
 const PAPER_TRADE = 'https://docs.papertrade.xyz/learn/trades-pricing/'
-const REPO = 'https://github.com/degenRobot/dojima-synthetic-book'
+const REPO = 'https://github.com/degenRobot/dojima-synthetic-book-release'
 const EXPLORER = 'https://explorer.testnet.riselabs.xyz/address/'
 
 const SECTIONS: readonly Section[] = [

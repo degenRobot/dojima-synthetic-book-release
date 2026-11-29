@@ -88,7 +88,7 @@
 
 .labs-masthead a:focus-visible,
 .labs-masthead summary:focus-visible,
-.labs-mode:has(select:focus-visible) {
+.labs-mode:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -153,26 +153,26 @@
 }
 
 .labs-mode {
-  position: relative;
   display: grid;
   flex: none;
   width: 38px;
   height: 38px;
+  padding: 0;
   place-items: center;
-  overflow: hidden;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
+  background: var(--surface);
   color: var(--text);
-  font-size: 19px;
-  line-height: 1;
+  cursor: pointer;
 }
 
-.labs-mode select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
+.labs-mode:hover {
+  background: var(--surface-2);
+}
+
+.labs-mode[aria-pressed='false'] .labs-mode-sun,
+.labs-mode[aria-pressed='true'] .labs-mode-moon {
+  display: none;
 }
 
 @media (max-width: 1000px) {
